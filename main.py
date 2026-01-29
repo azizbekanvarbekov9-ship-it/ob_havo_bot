@@ -9,7 +9,7 @@ from functions import get_tashkent_weather
 schedule = Scheduler()
 
 
-schedule.minutely(dt.time(second=5), get_tashkent_weather)
+schedule.daily(dt.time(hour=16, minute=9), get_tashkent_weather)
 print(schedule)
 
 
