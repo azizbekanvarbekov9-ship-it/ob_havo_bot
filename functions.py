@@ -26,19 +26,20 @@ def weather_text(condition: str) -> str:
     return "🌥 O‘zgaruvchan"
 
 
-async def get_owm_weather(city: str):
-    """OpenWeatherMap API orqali ob-havo ma'lumotlarini oladi."""
-    url = f"http://api.openweathermap.org/data/2.5/forecast?q={city}&units=metric&appid={API_KEY}"
+async def get_owm_weather(lat: str, lon: str):
+    """OpenWeatherMap API orqali ob-havo ma'lumotlarini oladi (koordinata bilan)."""
+    url = f"http://api.openweathermap.org/data/2.5/forecast?lat={lat}&lon={lon}&units=metric&appid={API_KEY}"
     async with aiohttp.ClientSession() as session:
         async with session.get(url) as resp:
             data = await resp.json()
             return data
 
 
+
 def format_owm_forecast(data):
     """OpenWeatherMap API dan olingan ma'lumotlarni formatlaydi."""
-    msg = "🌤 3 KUNLIK OB-HAVO MA’LUMOTI\n\n"
-    msg += f"📍 {data['city']['name']}\n\n"
+    msg = "🌤 Oqdaryo tumani ning 3 kunlik ob-havo ma'lumotlari\n\n"
+    msg += f"📍 Oqdaryo tumani\n\n"
 
     today = datetime.now().date()
     days_name = ["Bugun", "Ertaga", "Indinga"]
@@ -66,11 +67,13 @@ def format_owm_forecast(data):
     return msg
 
 
-def get_tashkent_weather():
-    """Toshkent shahrining ob-havo ma'lumotlarini olish va konsolga chiqarish."""
-    city_name = "Toshkent"
-    data = asyncio.run(get_owm_weather(city_name))
+def get_oqdaryo_weather():
+    """Oqdaryo tumani ob-havo ma'lumotlarini olish va konsolga chiqarish."""
+    lat = "39.95"   # Oqdaryo tumani koordinatalari
+    lon = "66.80"
+
+    data = asyncio.run(get_owm_weather(lat, lon))
     message = format_owm_forecast(data)
 
     telebot.send_message(-1003130885017, message)
-    print(f"[{datetime.now().strftime('%H:%M:%S')}] Ob-havo:\n{message}")
+    print(f"[{datetime.now().strftime('%H:%M:%S')}] Oqdaryo ob-havo:\n{message}")

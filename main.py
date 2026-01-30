@@ -4,12 +4,12 @@ import datetime as dt
 
 from scheduler import Scheduler
 
-from functions import get_tashkent_weather
+from functions import get_oqdaryo_weather
 
 schedule = Scheduler()
 
 
-schedule.daily(dt.time(hour=16, minute=54), get_tashkent_weather)
+schedule.daily(dt.time(hour=19, minute=38), get_oqdaryo_weather)
 print(schedule)
 
 
